@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pengaduan Mahasiswa UNUJA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo-unuja.png') }}" alt="Logo UNUJA">
+            <span>Universitas Nurul Jadid</span>
+        </div>
+
+        <nav>
+            <a href="/">Beranda</a>
+            <a href="/register">Register</a>
+        </nav>
+    </header>
+
+    <main class="login-container">
+        <div class="login-card">
+
+            <h1>Selamat Datang</h1>
+            <p>Silakan masuk ke akun Anda</p>
+
+            <form method="POST" action="/login">
+
+                <label>Email atau NIM</label>
+                <input type="text"
+                       name="identitas"
+                       placeholder="Masukkan email atau NIM"
+                       required>
+
+                <label>Password</label>
+                <input type="password"
+                       name="password"
+                       placeholder="Masukkan password"
+                       required>
+
+                <label>Masuk sebagai</label>
+                <select name="role" required>
+                    <option value="mahasiswa">Mahasiswa</option>
+                    <option value="admin">Admin Prodi</option>
+                </select>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p>Belum punya akun? <a href="/register">Daftar di sini</a></p>
+
+            <a href="/">Kembali ke Beranda</a>
+
+        </div>
+    </main>
+
+</body>
+</html>

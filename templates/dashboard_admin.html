@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin Prodi | UNUJA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f6fb;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #263247;
+        }
+
+        /* HEADER */
+        header {
+            background: #102b50;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 12px rgba(16, 43, 80, 0.15);
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        header .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        header .logo h2 {
+            font-size: 19px;
+            margin: 0;
+        }
+
+        header nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 17px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.18);
+            transition: 0.3s;
+        }
+
+        header nav a:hover {
+            background: white;
+            color: #102b50;
+        }
+
+        /* CONTAINER */
+        .admin-container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+        /* SAMBUTAN ADMIN */
+        .admin-welcome {
+            background: linear-gradient(120deg, #102b50, #2874b8);
+            color: white;
+            padding: 38px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 22px rgba(16, 43, 80, 0.15);
+        }
+
+        .admin-welcome h1 {
+            font-size: 30px;
+            margin: 0 0 12px;
+        }
+
+        .admin-welcome p {
+            margin: 6px 0;
+            line-height: 1.6;
+            color: #e5efff;
+        }
+
+        /* KARTU STATISTIK */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px 20px;
+            border-radius: 15px;
+            border: 1px solid #e8edf5;
+            border-top: 4px solid #2874b8;
+            box-shadow: 0 5px 18px rgba(30, 55, 90, 0.06);
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 9px 22px rgba(30, 55, 90, 0.12);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #68778d;
+            margin: 0 0 14px;
+        }
+
+        .stat-card p {
+            font-size: 32px;
+            font-weight: 700;
+            color: #102b50;
+            margin: 0;
+        }
+
+        .stat-card:nth-child(1) { border-top-color: #2874b8; }
+        .stat-card:nth-child(2) { border-top-color: #e5a000; }
+        .stat-card:nth-child(3) { border-top-color: #3182ce; }
+        .stat-card:nth-child(4) { border-top-color: #20a36b; }
+        .stat-card:nth-child(5) { border-top-color: #dc5555; }
+
+        /* DAFTAR PENGADUAN */
+        .admin-section {
+            background: white;
+            padding: 28px;
+            border-radius: 17px;
+            box-shadow: 0 5px 20px rgba(30, 55, 90, 0.06);
+            border: 1px solid #e9eef5;
+        }
+
+        .admin-section h2 {
+            color: #102b50;
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        .admin-section > p {
+            color: #778397;
+            margin-bottom: 22px;
+        }
+
+        /* TABEL */
+        .admin-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .admin-table th {
+            background: #edf3fa;
+            color: #102b50;
+            padding: 16px 14px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .admin-table td {
+            padding: 17px 14px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+            color: #46546a;
+        }
+
+        .admin-table tbody tr {
+            transition: 0.2s;
+        }
+
+        .admin-table tbody tr:hover {
+            background: #f7faff;
+        }
+
+        /* BADGE STATUS */
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .menunggu {
+            background: #fff2cc;
+            color: #946200;
+        }
+
+        .diproses {
+            background: #dceeff;
+            color: #1764a0;
+        }
+
+        .selesai {
+            background: #d9f5e5;
+            color: #167443;
+        }
+
+        .ditolak {
+            background: #ffe0e0;
+            color: #b42318;
+        }
+
+        /* TOMBOL DETAIL */
+        .btn-detail {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #2874b8;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-detail:hover {
+            background: #102b50;
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1050px) {
+            .admin-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .admin-welcome {
+                padding: 25px;
+            }
+
+            .admin-welcome h1 {
+                font-size: 23px;
+            }
+
+            .admin-section {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo-unuja.png') }}" alt="Logo UNUJA">
+            <h2>Pengaduan Mahasiswa UNUJA</h2>
+        </div>
+
+        
+<nav>
+    <a href="{{ url_for('dashboard_admin') }}">Dashboard</a>
+
+    <a href="{{ url_for('laporan_pengaduan') }}">Laporan Pengaduan</a>
+
+    <a href="{{ url_for('logout') }}">Logout</a>
+</nav>
+
+    </header>
+
+    <main class="admin-container">
+
+        <!-- SAMBUTAN ADMIN -->
+        <section class="admin-welcome">
+            <h1>Selamat Datang, {{ nama }}!</h1>
+            <p>Dashboard Admin Program Studi</p>
+            <p>Kelola dan pantau seluruh pengaduan mahasiswa Universitas Nurul Jadid.</p>
+        </section>
+
+        <!-- STATISTIK PENGADUAN -->
+        <section class="admin-stats">
+
+            <div class="stat-card">
+                <h3>Total Pengaduan</h3>
+                <p>{{ statistik.total or 0 }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Menunggu</h3>
+                <p>{{ statistik.menunggu or 0 }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Diproses</h3>
+                <p>{{ statistik.diproses or 0 }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Selesai</h3>
+                <p>{{ statistik.selesai or 0 }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Ditolak</h3>
+                <p>{{ statistik.ditolak or 0 }}</p>
+            </div>
+
+        </section>
+
+        <!-- TABEL PENGADUAN -->
+        <section class="admin-section">
+
+            <h2>Daftar Pengaduan Mahasiswa</h2>
+            <p>Berikut merupakan seluruh pengaduan yang telah dikirimkan mahasiswa.</p>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Judul Pengaduan</th>
+                            <th>Kategori</th>
+                            <th>Pelapor</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in pengaduan %}
+
+                        <tr>
+                            <td>{{ loop.index }}</td>
+
+                            <td>{{ item.judul }}</td>
+
+                            <td>{{ item.kategori }}</td>
+
+                            <td>
+                                {% if item.anonim %}
+                                    Anonim
+                                {% else %}
+                                    {{ item.nama }}
+                                {% endif %}
+                            </td>
+
+                            <td>{{ item.created_at }}</td>
+
+                            <td>
+                                <span class="status
+                                    {% if item.status == 'Menunggu' %}menunggu
+                                    {% elif item.status == 'Diproses' %}diproses
+                                    {% elif item.status == 'Selesai' %}selesai
+                                    {% elif item.status == 'Ditolak' %}ditolak
+                                    {% endif %}">
+                                    {{ item.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="{{ url_for('detail_pengaduan', id=item.id) }}" class="btn-detail">
+                                    Detail
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" style="text-align:center;">
+                                Belum ada pengaduan mahasiswa.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

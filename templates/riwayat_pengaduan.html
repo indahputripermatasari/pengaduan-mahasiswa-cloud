@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Pengaduan - UNUJA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='images/logo-unuja.png') }}" alt="Logo UNUJA">
+        <span>Universitas Nurul Jadid</span>
+    </div>
+
+    <nav>
+        <a href="/dashboard-mahasiswa">Dashboard</a>
+        <a href="/buat-pengaduan">Pengaduan</a>
+        <a href="/riwayat-pengaduan">Riwayat</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="riwayat-container">
+
+    <div class="riwayat-heading">
+        <h1>Riwayat Pengaduan</h1>
+        <p>Pantau perkembangan pengaduan yang telah Anda sampaikan.</p>
+    </div>
+
+    <!-- Kolom pencarian -->
+    <div class="pencarian-box">
+        <span>🔎</span>
+        <input
+            type="text"
+            id="cariPengaduan"
+            placeholder="Cari judul, kategori, atau status pengaduan..."
+        >
+    </div>
+
+    <div id="daftarPengaduan">
+
+        {% if pengaduan %}
+            {% for item in pengaduan %}
+
+                <div class="pengaduan-item"
+                     data-search="{{ (item.judul ~ ' ' ~ item.kategori ~ ' ' ~ item.status)|lower }}">
+
+                    <div class="pengaduan-header">
+                        <h3>{{ item.judul }}</h3>
+
+                        {% if item.status == 'Menunggu' %}
+                            <span class="status-badge status-menunggu">
+                                Menunggu
+                            </span>
+
+                        {% elif item.status == 'Diproses' %}
+                            <span class="status-badge status-diproses">
+                                Diproses
+                            </span>
+
+                        {% elif item.status == 'Selesai' %}
+                            <span class="status-badge status-selesai">
+                                Selesai
+                            </span>
+
+                        {% elif item.status == 'Ditolak' %}
+                            <span class="status-badge status-ditolak">
+                                Ditolak
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="pengaduan-info">
+                        <p><strong>Kategori:</strong> {{ item.kategori }}</p>
+                        <p><strong>Tanggal:</strong> {{ item.created_at }}</p>
+                    </div>
+
+                    <div class="pengaduan-isi">
+                        <strong>Isi Pengaduan</strong>
+                        <p>{{ item.isi_pengaduan }}</p>
+                    </div>
+
+                    {% if item.bukti_foto %}
+                        <div class="bukti-pengaduan">
+                            <strong>Bukti Foto</strong>
+                            <br>
+                            <img
+                                src="{{ url_for('static', filename='uploads/' ~ item.bukti_foto) }}"
+                                alt="Bukti Pengaduan"
+                            >
+                        </div>
+                    {% endif %}
+
+                    {% if item.tanggapan_admin %}
+                        <div class="tanggapan-admin">
+                            <strong>Tanggapan Admin</strong>
+                            <p>{{ item.tanggapan_admin }}</p>
+                        </div>
+                    {% endif %}
+
+                    {% if item.status == 'Ditolak' and item.alasan_penolakan %}
+                        <div class="alasan-penolakan">
+                            <strong>Alasan Penolakan</strong>
+                            <p>{{ item.alasan_penolakan }}</p>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+            <p class="tidak-ada-data">
+                Anda belum memiliki riwayat pengaduan.
+            </p>
+        {% endif %}
+
+    </div>
+
+    <p id="hasilTidakAda" class="tidak-ada-data" style="display:none;">
+        Pengaduan yang Anda cari tidak ditemukan.
+    </p>
+
+    <a href="/dashboard-mahasiswa" class="kembali-dashboard">
+        ← Kembali ke Dashboard
+    </a>
+
+</main>
+
+<footer>
+    <p>© 2026 Universitas Nurul Jadid | Sistem Informasi Pengaduan Mahasiswa</p>
+</footer>
+
+<script>
+    const kolomCari = document.getElementById("cariPengaduan");
+    const daftar = document.querySelectorAll(".pengaduan-item");
+    const pesanKosong = document.getElementById("hasilTidakAda");
+
+    kolomCari.addEventListener("input", function () {
+        const kataKunci = this.value.toLowerCase().trim();
+        let jumlahTampil = 0;
+
+        daftar.forEach(function (item) {
+            const isi = item.dataset.search;
+
+            if (isi.includes(kataKunci)) {
+                item.style.display = "block";
+                jumlahTampil++;
+            } else {
+                item.style.display = "none";
+            }
+        });
+
+        pesanKosong.style.display =
+            jumlahTampil === 0 ? "block" : "none";
+    });
+</script>
+
+</body>
+</html>

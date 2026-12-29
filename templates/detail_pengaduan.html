@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pengaduan | UNUJA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f6fb;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #263247;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            font-size: 19px;
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 8px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 950px;
+            margin: 35px auto;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(30,55,90,0.07);
+        }
+
+        .detail-card h1 {
+            color: #102b50;
+            margin-top: 0;
+            font-size: 26px;
+        }
+
+        .detail-card h2 {
+            color: #102b50;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 22px;
+        }
+
+        .detail-item label {
+            display: block;
+            font-weight: 700;
+            color: #68778d;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail-item p {
+            margin: 0;
+            line-height: 1.7;
+            color: #263247;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .menunggu {
+            background: #fff2cc;
+            color: #946200;
+        }
+
+        .diproses {
+            background: #dceeff;
+            color: #1764a0;
+        }
+
+        .selesai {
+            background: #d9f5e5;
+            color: #167443;
+        }
+
+        .ditolak {
+            background: #ffe0e0;
+            color: #b42318;
+        }
+
+        .foto-bukti {
+            max-width: 100%;
+            width: 450px;
+            border-radius: 12px;
+            border: 1px solid #e5eaf0;
+        }
+
+        .tanpa-foto {
+            color: #8a94a6;
+            font-style: italic;
+        }
+
+        .form-divider {
+            margin: 30px 0;
+            border: 0;
+            border-top: 1px solid #e5eaf0;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dce6;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: #2874b8;
+            box-shadow: 0 0 0 3px rgba(40,116,184,0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+
+        .btn-simpan {
+            background: #2874b8;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-simpan:hover {
+            background: #102b50;
+        }
+
+        .btn-kembali {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 20px;
+            background: #102b50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-kembali:hover {
+            background: #2874b8;
+        }
+
+        @media (max-width: 600px) {
+            .detail-card {
+                padding: 20px;
+            }
+
+            .detail-card h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Pengaduan Mahasiswa UNUJA</h2>
+        <a href="{{ url_for('dashboard_admin') }}">Kembali ke Dashboard</a>
+    </header>
+
+    <main class="container">
+
+        <section class="detail-card">
+
+            <h1>Detail Pengaduan Mahasiswa</h1>
+
+            <div class="detail-item">
+                <label>Judul Pengaduan</label>
+                <p>{{ pengaduan.judul }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Kategori</label>
+                <p>{{ pengaduan.kategori }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Nama Pelapor</label>
+                <p>
+                    {% if pengaduan.anonim %}
+                        Anonim
+                    {% else %}
+                        {{ pengaduan.nama }}
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <label>NIM Pelapor</label>
+                <p>
+                    {% if pengaduan.anonim %}
+                        Anonim
+                    {% else %}
+                        {{ pengaduan.nim }}
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <label>Tanggal Pengaduan</label>
+                <p>{{ pengaduan.created_at }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Isi Pengaduan</label>
+                <p>{{ pengaduan.isi_pengaduan }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Foto Bukti</label>
+
+                {% if pengaduan.bukti_foto %}
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + pengaduan.bukti_foto) }}"
+                        alt="Foto Bukti Pengaduan"
+                        class="foto-bukti"
+                    >
+                {% else %}
+                    <p class="tanpa-foto">
+                        Tidak ada foto bukti yang dilampirkan.
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="detail-item">
+                <label>Status Pengaduan</label>
+                <p>
+                    <span class="status
+                        {% if pengaduan.status == 'Menunggu' %}menunggu
+                        {% elif pengaduan.status == 'Diproses' %}diproses
+                        {% elif pengaduan.status == 'Selesai' %}selesai
+                        {% elif pengaduan.status == 'Ditolak' %}ditolak
+                        {% endif %}">
+                        {{ pengaduan.status }}
+                    </span>
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <label>Tanggapan Admin</label>
+                <p>{{ pengaduan.tanggapan_admin or 'Belum ada tanggapan.' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Alasan Penolakan</label>
+                <p>{{ pengaduan.alasan_penolakan or 'Tidak ada.' }}</p>
+            </div>
+
+            <hr class="form-divider">
+
+            <!-- FORM KELOLA PENGADUAN -->
+            <h2>Kelola Pengaduan</h2>
+
+            <form action="{{ url_for('update_pengaduan', id=pengaduan.id) }}" method="POST">
+
+                <div class="detail-item">
+                    <label>Ubah Status Pengaduan</label>
+
+                    <select name="status" class="form-control" required>
+
+                        <option value="Menunggu"
+                            {% if pengaduan.status == 'Menunggu' %}selected{% endif %}>
+                            Menunggu
+                        </option>
+
+                        <option value="Diproses"
+                            {% if pengaduan.status == 'Diproses' %}selected{% endif %}>
+                            Diproses
+                        </option>
+
+                        <option value="Selesai"
+                            {% if pengaduan.status == 'Selesai' %}selected{% endif %}>
+                            Selesai
+                        </option>
+
+                        <option value="Ditolak"
+                            {% if pengaduan.status == 'Ditolak' %}selected{% endif %}>
+                            Ditolak
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="detail-item">
+                    <label>Tanggapan Admin</label>
+
+                    <textarea
+                        name="tanggapan_admin"
+                        class="form-control"
+                        rows="5"
+                        placeholder="Tuliskan tanggapan terhadap pengaduan mahasiswa..."
+                    >{{ pengaduan.tanggapan_admin or '' }}</textarea>
+                </div>
+
+                <div class="detail-item">
+                    <label>Alasan Penolakan (Wajib jika status Ditolak)</label>
+
+                    <textarea
+                        name="alasan_penolakan"
+                        class="form-control"
+                        rows="4"
+                        placeholder="Tuliskan alasan jika pengaduan ditolak..."
+                    >{{ pengaduan.alasan_penolakan or '' }}</textarea>
+                </div>
+
+                <button type="submit" class="btn-simpan">
+                    Simpan Perubahan
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('dashboard_admin') }}" class="btn-kembali">
+                Kembali ke Dashboard
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

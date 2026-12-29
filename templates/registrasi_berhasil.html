@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Berhasil - UNUJA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo-unuja.png') }}" alt="Logo UNUJA">
+            <span>Universitas Nurul Jadid</span>
+        </div>
+    </header>
+
+    <main class="login-container">
+        <div class="login-card" style="text-align: center;">
+
+            <h1 style="color: #198754;">Registrasi Berhasil!</h1>
+
+            <p>Akun mahasiswa Anda berhasil dibuat.</p>
+
+            <p>Silakan login menggunakan NIM atau email dan password yang sudah didaftarkan.</p>
+
+            <a href="/login" class="dashboard-button">
+                Kembali ke Login
+            </a>
+
+            <a href="/" style="display: block; margin-top: 20px;">
+                Kembali ke Beranda
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>

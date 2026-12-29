@@ -1,0 +1,831 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #263247;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h2 {
+    font-size: 25px;
+}
+
+.logo span {
+    font-size: 12px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #8ec5ff;
+}
+
+.hero {
+    min-height: 480px;
+    background:
+    linear-gradient(rgba(16, 43, 80, 0.25), rgba(16, 43, 80, 0.25)),
+    url('../images/foto-kampus.png') center/cover no-repeat;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.subtitle {
+    color: #a9d5ff;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #a9d5ff;
+}
+
+.description {
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: white;
+    color: #102b50;
+    padding: 14px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.about, .categories {
+    padding: 65px 10%;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.8;
+}
+
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.category-card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000010;
+    font-weight: bold;
+}
+
+footer {
+    background: #102b50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .category-list {
+        grid-template-columns: 1fr;
+    }
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.logo span {
+    font-size: 14px;
+}
+
+/* HALAMAN LOGIN */
+.login-container {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: #f5f7fb;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #00000015;
+}
+
+.login-card h1 {
+    text-align: center;
+    color: #102b50;
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #263247;
+}
+
+.login-card input,
+.login-card select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 13px;
+    background: #102b50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background: #2463a5;
+}
+
+.login-card > a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #2463a5;
+    text-decoration: none;
+}
+
+/* =================================
+   DASHBOARD MAHASISWA
+================================= */
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.dashboard-heading {
+    margin-bottom: 30px;
+}
+
+.dashboard-heading h1 {
+    color: #102b50;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.dashboard-heading p {
+    color: #64748b;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000010;
+    border: 1px solid #e5eaf1;
+}
+
+.dashboard-card h3 {
+    color: #102b50;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.dashboard-card .btn {
+    background: #102b50;
+    color: white;
+}
+
+.dashboard-card .btn:hover {
+    background: #2463a5;
+}
+
+/* =================================
+   RIWAYAT PENGADUAN
+================================= */
+
+.pengaduan-item {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+.pengaduan-item h3 {
+    color: #102b50;
+    margin-bottom: 15px;
+}
+
+.pengaduan-item p {
+    color: #475569;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.pengaduan-item img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* =================================
+   RESPONSIVE DASHBOARD
+================================= */
+
+@media (max-width: 700px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-card {
+        padding: 22px;
+    }
+}
+
+/* MENU NAVIGASI DASHBOARD */
+header nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+header nav a:hover {
+    background: #ffffff;
+    color: #102b50;
+    border-color: white;
+}
+
+/* ==================================
+   DASHBOARD MODERN
+================================== */
+
+.dashboard-container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+/* Bagian sambutan */
+
+.dashboard-welcome {
+    background: linear-gradient(120deg, #102b50, #2463a5);
+    color: white;
+    padding: 45px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    box-shadow: 0 8px 25px #102b5025;
+}
+
+.welcome-text {
+    max-width: 700px;
+}
+
+.welcome-label {
+    display: inline-block;
+    color: #b9dcff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.dashboard-welcome h1 {
+    color: white;
+    font-size: 34px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.dashboard-welcome p {
+    color: #e3edfa;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.welcome-icon img {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 12px;
+}
+
+/* Bagian layanan */
+
+.dashboard-services {
+    margin-top: 45px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #102b50;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: #718096;
+}
+
+/* Kartu layanan */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px;
+    border-radius: 13px;
+    border: 1px solid #e5eaf1;
+    box-shadow: 0 4px 18px #0000000b;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 25px #102b5018;
+}
+
+.service-icon {
+    width: 55px;
+    height: 55px;
+    background: #eaf3ff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.dashboard-card h3 {
+    color: #102b50;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 14px;
+    min-height: 95px;
+    margin-bottom: 20px;
+}
+
+.service-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #102b50;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.service-button:hover {
+    background: #2463a5;
+}
+
+.service-button span {
+    font-size: 19px;
+}
+
+/* Footer dashboard */
+
+footer {
+    margin-top: 55px;
+}
+
+/* Tampilan HP */
+
+@media (max-width: 700px) {
+    .dashboard-welcome {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 30px 22px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 27px;
+    }
+
+    .welcome-icon img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card p {
+        min-height: auto;
+    }
+}
+
+/* =================================
+   RIWAYAT PENGADUAN MODERN
+================================= */
+
+/* Area utama riwayat */
+.login-card:has(.pengaduan-item) {
+    max-width: 900px;
+    background: transparent;
+    box-shadow: none;
+    padding: 20px;
+}
+
+.login-card:has(.pengaduan-item) h1 {
+    text-align: left;
+    font-size: 30px;
+}
+
+.login-card:has(.pengaduan-item) > p {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+/* Setiap kartu pengaduan */
+.pengaduan-item {
+    background: #ffffff;
+    border: 1px solid #dce6f2;
+    border-left: 5px solid #2463a5;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 5px 18px rgba(16, 43, 80, 0.08);
+    transition: 0.3s;
+}
+
+.pengaduan-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(16, 43, 80, 0.13);
+}
+
+.pengaduan-item h3 {
+    color: #102b50;
+    font-size: 21px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.pengaduan-item p {
+    text-align: left;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.pengaduan-item p strong {
+    color: #102b50;
+}
+
+.pengaduan-item img {
+    display: block;
+    max-width: 250px;
+    height: auto;
+    border-radius: 9px;
+    margin-top: 12px;
+}
+
+/* Hilangkan garis pemisah lama */
+.login-card hr {
+    display: none;
+}
+
+/* Tampilan HP */
+@media (max-width: 700px) {
+    .login-card:has(.pengaduan-item) {
+        padding: 15px;
+    }
+
+    .pengaduan-item {
+        padding: 18px;
+    }
+}
+
+/* =================================
+   RIWAYAT PENGADUAN
+================================= */
+
+.riwayat-container {
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+.riwayat-heading {
+    margin-bottom: 25px;
+}
+
+.riwayat-heading h1 {
+    color: #102b50;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.riwayat-heading p {
+    color: #64748b;
+}
+
+/* Pencarian */
+
+.pencarian-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #dce6f2;
+    padding: 5px 15px;
+    border-radius: 9px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.pencarian-box span {
+    font-size: 20px;
+}
+
+.pencarian-box input {
+    border: none;
+    outline: none;
+    margin: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* Kartu pengaduan */
+
+.riwayat-container .pengaduan-item {
+    background: white;
+    border: 1px solid #dce6f2;
+    border-left: 5px solid #2463a5;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px #102b5010;
+    transition: 0.3s;
+}
+
+.riwayat-container .pengaduan-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #102b5018;
+}
+
+.pengaduan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5eaf1;
+    margin-bottom: 18px;
+}
+
+.pengaduan-header h3 {
+    color: #102b50;
+    font-size: 20px;
+}
+
+/* Badge status */
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid transparent;
+}
+
+.status-menunggu {
+    color: #946200;
+    background: #fff4cc;
+    border-color: #f5d77a;
+}
+
+.status-diproses {
+    color: #1557a0;
+    background: #e4f0ff;
+    border-color: #a9cefa;
+}
+
+.status-selesai {
+    color: #167443;
+    background: #dcfce7;
+    border-color: #a7e8bd;
+}
+
+.status-ditolak {
+    color: #b42318;
+    background: #fee4e2;
+    border-color: #f5b5b0;
+}
+
+/* Informasi pengaduan */
+
+.pengaduan-info {
+    margin-bottom: 18px;
+}
+
+.pengaduan-info p,
+.pengaduan-isi p,
+.tanggapan-admin p,
+.alasan-penolakan p {
+    color: #526174;
+    line-height: 1.7;
+    margin-top: 7px;
+    text-align: left;
+}
+
+.pengaduan-isi,
+.bukti-pengaduan {
+    margin-top: 18px;
+    color: #102b50;
+}
+
+/* Tanggapan admin */
+
+.tanggapan-admin {
+    background: #eaf3ff;
+    border-left: 4px solid #2463a5;
+    padding: 15px;
+    border-radius: 7px;
+    margin-top: 20px;
+}
+
+/* Alasan penolakan */
+
+.alasan-penolakan {
+    background: #fff1f0;
+    border-left: 4px solid #dc3545;
+    padding: 15px;
+    border-radius: 7px;
+    margin-top: 20px;
+}
+
+/* Foto bukti */
+
+.bukti-pengaduan img {
+    width: 220px;
+    max-width: 100%;
+    border-radius: 9px;
+    margin-top: 10px;
+}
+
+/* Tombol kembali */
+
+.kembali-dashboard {
+    display: inline-block;
+    background: #102b50;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    margin-top: 15px;
+}
+
+.kembali-dashboard:hover {
+    background: #2463a5;
+}
+
+.tidak-ada-data {
+    background: white;
+    padding: 25px;
+    border-radius: 9px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* Tampilan HP */
+
+@media (max-width: 700px) {
+    .riwayat-container {
+        padding: 0 15px;
+    }
+
+    .pengaduan-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .riwayat-container .pengaduan-item {
+        padding: 18px;
+    }
+}

@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Mahasiswa - UNUJA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo-unuja.png') }}" alt="Logo UNUJA">
+            <span>Universitas Nurul Jadid</span>
+        </div>
+
+        <nav>
+            <a href="/dashboard-mahasiswa">Dashboard</a>
+            <a href="/buat-pengaduan">Pengaduan</a>
+            <a href="/riwayat-pengaduan">Riwayat</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <div class="welcome-text">
+                <span class="welcome-label">SISTEM INFORMASI PENGADUAN MAHASISWA</span>
+
+                <h1>Selamat Datang,<br>{{ nama }}!</h1>
+
+                <p>
+                    Selamat datang di Sistem Informasi Pengaduan Mahasiswa
+                    Universitas Nurul Jadid.
+                </p>
+
+                <p>
+                    Sampaikan keluhan, aspirasi, maupun pengaduan Anda
+                    untuk membantu meningkatkan kualitas pelayanan kampus.
+                </p>
+            </div>
+
+            <div class="welcome-icon">
+                <img src="{{ url_for('static', filename='images/logo-unuja.png') }}"
+                     alt="Logo Universitas Nurul Jadid">
+            </div>
+        </section>
+
+        <section class="dashboard-services">
+
+            <div class="section-heading">
+                <h2>Layanan Pengaduan</h2>
+                <p>Pilih layanan yang ingin Anda gunakan.</p>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <div class="service-icon">📝</div>
+
+                    <h3>Buat Pengaduan</h3>
+
+                    <p>
+                        Sampaikan keluhan atau pengaduan terkait fasilitas,
+                        pelayanan administrasi, kegiatan akademik,
+                        dan lingkungan kampus.
+                    </p>
+
+                    <a href="/buat-pengaduan" class="service-button">
+                        Buat Pengaduan
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="service-icon">📋</div>
+
+                    <h3>Riwayat Pengaduan</h3>
+
+                    <p>
+                        Lihat daftar pengaduan yang telah Anda kirimkan
+                        dan pantau perkembangan status serta tanggapan
+                        dari Admin Prodi.
+                    </p>
+
+                    <a href="/riwayat-pengaduan" class="service-button">
+                        Lihat Riwayat
+                        <span>→</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Universitas Nurul Jadid | Sistem Informasi Pengaduan Mahasiswa</p>
+    </footer>
+
+</body>
+</html>

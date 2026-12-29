@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Pengaduan - UNUJA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo-unuja.png') }}" alt="Logo UNUJA">
+            <span>Universitas Nurul Jadid</span>
+        </div>
+
+        <nav>
+            <a href="/dashboard-mahasiswa">Dashboard</a>
+            <a href="/riwayat-pengaduan">Riwayat</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="login-container">
+        <div class="login-card" style="max-width: 600px;">
+
+            <h1>Buat Pengaduan</h1>
+            <p>Silakan isi formulir pengaduan dengan lengkap.</p>
+
+            <form method="POST" action="/buat-pengaduan" enctype="multipart/form-data">
+
+                <label>Judul Pengaduan</label>
+                <input type="text" name="judul"
+                       placeholder="Masukkan judul pengaduan" required>
+
+                <label>Kategori Pengaduan</label>
+                <select name="kategori" required>
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="Fasilitas kampus">Fasilitas kampus</option>
+                    <option value="Pelayanan administrasi">Pelayanan administrasi</option>
+                    <option value="Kegiatan akademik dan perkuliahan">Kegiatan akademik dan perkuliahan</option>
+                    <option value="Lingkungan dan kebersihan">Lingkungan dan kebersihan</option>
+                    <option value="Pelayanan dosen atau tenaga kependidikan">Pelayanan dosen atau tenaga kependidikan</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+
+                <label>Isi Pengaduan</label>
+                <textarea name="isi_pengaduan" rows="6"
+                          placeholder="Jelaskan pengaduan Anda secara lengkap"
+                          required></textarea>
+
+                <label>Bukti Foto (Opsional)</label>
+                <input type="file" name="bukti_foto" accept="image/*">
+
+                <label>Identitas Pengaduan</label>
+                <select name="anonim" required>
+                    <option value="0">Tampilkan identitas saya</option>
+                    <option value="1">Kirim sebagai anonim</option>
+                </select>
+
+                <button type="submit">Kirim Pengaduan</button>
+
+            </form>
+
+            <a href="/dashboard-mahasiswa">Kembali ke Dashboard</a>
+
+        </div>
+    </main>
+
+</body>
+</html>

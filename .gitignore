@@ -1,0 +1,26 @@
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+
+# Uploaded complaint evidence
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Editor and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local database and backup files
+*.sql
+*.db
+*.sqlite3

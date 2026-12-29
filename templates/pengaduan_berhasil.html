@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaduan Berhasil - UNUJA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo-unuja.png') }}" alt="Logo UNUJA">
+            <span>Universitas Nurul Jadid</span>
+        </div>
+    </header>
+
+    <main class="login-container">
+        <div class="login-card" style="text-align: center;">
+
+            <h1 style="color: #198754;">Pengaduan Berhasil!</h1>
+
+            <p>Terima kasih telah menyampaikan pengaduan.</p>
+
+            <p>Pengaduan Anda sudah tersimpan dan sedang menunggu proses pemeriksaan admin.</p>
+
+            <a href="/dashboard-mahasiswa" class="dashboard-button">
+                Kembali ke Dashboard
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>
